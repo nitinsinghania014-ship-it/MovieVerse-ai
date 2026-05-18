@@ -1,0 +1,226 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Movie Recommendation System</title>
+
+<style>
+body{
+    margin:0;
+    background:#050505;
+    color:white;
+    font-family:Arial, sans-serif;
+}
+
+.navbar{
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
+    padding:18px 35px;
+    background:#000;
+    position:sticky;
+    top:0;
+    z-index:10;
+
+    flex-wrap:wrap;
+}
+
+.logo{
+    font-size:28px;
+    font-weight:bold;
+    color:#7c3aed;
+}
+
+.search-box{
+    padding:30px;
+    text-align:center;
+}
+
+.search-box input,
+.search-box select{
+    padding:14px;
+    margin:8px;
+    border-radius:8px;
+    border:none;
+    width:230px;
+}
+
+.search-box button{
+    padding:14px 28px;
+    background:#7c3aed;
+    color:white;
+    border:none;
+    border-radius:8px;
+    cursor:pointer;
+    font-weight:bold;
+}
+
+.hero{
+    margin:25px;
+    padding:40px;
+    border-radius:20px;
+    background:linear-gradient(135deg,#111827,#4c1d95);
+}
+
+.hero h1{
+    font-size:42px;
+}
+
+.section{
+    padding:20px 30px;
+}
+
+.movie-row{
+    display:flex;
+    gap:18px;
+    overflow-x:auto;
+    padding-bottom:20px;
+}
+
+.movie-card{
+    min-width:180px;
+    background:#111827;
+    border-radius:12px;
+    overflow:hidden;
+    transition:0.3s;
+}
+
+.movie-card:hover{
+    transform:scale(1.05);
+}
+
+.poster{
+    height:250px;
+    background:linear-gradient(135deg,#7c3aed,#111827);
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    font-size:45px;
+}
+
+.movie-info{
+    padding:12px;
+}
+
+.movie-info h3{
+    font-size:16px;
+    margin:0 0 8px;
+}
+
+.movie-info p{
+    font-size:13px;
+    color:#cbd5e1;
+}
+
+.rating{
+    color:#facc15;
+    font-weight:bold;
+}
+
+.error{
+    text-align:center;
+    color:#f87171;
+    font-weight:bold;
+}
+
+.footer{
+    text-align:center;
+    padding:30px;
+    color:#94a3b8;
+}
+</style>
+</head>
+
+<body>
+
+<div class="navbar">
+    <div class="logo">🎬 MovieVerse AI</div>
+    <div style="font-size:14px;">Home | Top Movies | Recommendations
+</div>
+
+<div class="hero">
+    <h1>Personalized Movie Recommendations</h1>
+    <p>Find movies based on genre, mood, rating and time period using Machine Learning.</p>
+</div>
+
+<div class="search-box">
+    <form method="POST">
+        <input type="text" name="movie" placeholder="Enter movie name like Toy Story" required>
+
+        <select name="genre">
+            <option>All</option>
+            {% for genre in genres %}
+                <option>{{ genre }}</option>
+            {% endfor %}
+        </select>
+
+        <select name="min_rating">
+            <option value="0">Any Rating</option>
+            <option value="3">3+ Rating</option>
+            <option value="4">4+ Rating</option>
+            <option value="4.5">4.5+ Rating</option>
+        </select>
+
+        <button type="submit">Recommend</button>
+    </form>
+</div>
+
+{% if error %}
+<p class="error">{{ error }}</p>
+{% endif %}
+
+<div class="section">
+    <h2>🔥 Top Rated Movies</h2>
+
+    <div class="movie-row">
+        {% for movie in top_movies %}
+        <div class="movie-card">
+            <div class="poster">🎞️</div>
+            <div class="movie-info">
+                <h3>{{ movie["title"] }}</h3>
+                <p>{{ movie["genres"] }}</p>
+                <p>Year: {{ movie["year"] }}</p>
+                <p class="rating">⭐ {{ "%.2f"|format(movie["avg_rating"]) }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+
+{% if recommendations %}
+<div class="section">
+    <h2>🎯 Recommended Movies</h2>
+
+    <div class="movie-row">
+        {% for movie in recommendations %}
+        <div class="movie-card">
+            <div class="poster">🎬</div>
+            <div class="movie-info">
+                <h3>{{ movie["title"] }}</h3>
+                <p>{{ movie["genres"] }}</p>
+                <p>Year: {{ movie["year"] }}</p>
+                <p class="rating">⭐ {{ "%.2f"|format(movie["avg_rating"]) }}</p>
+            </div>
+        </div>
+        {% endfor %}
+    </div>
+</div>
+{% endif %}
+
+<div class="section">
+    <h2>🎭 Genres</h2>
+    <div class="movie-row">
+        <div class="movie-card"><div class="poster">👨‍👩‍👧</div><div class="movie-info"><h3>Family</h3></div></div>
+        <div class="movie-card"><div class="poster">💥</div><div class="movie-info"><h3>Action</h3></div></div>
+        <div class="movie-card"><div class="poster">😂</div><div class="movie-info"><h3>Comedy</h3></div></div>
+        <div class="movie-card"><div class="poster">💘</div><div class="movie-info"><h3>Romance</h3></div></div>
+        <div class="movie-card"><div class="poster">🚀</div><div class="movie-info"><h3>Sci-Fi</h3></div></div>
+    </div>
+</div>
+
+<div class="footer">
+    Movie Recommendation System | Machine Learning Project
+</div>
+
+</body>
+</html>
